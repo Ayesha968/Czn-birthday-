@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy birthday, CZN</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#3b1140;color:#ffe8f1;font:18px/1.6 Nunito,sans-serif;text-align:center}
+main{width:100%;max-width:420px}
+h1{font:600 2.1rem/1.2 Fraunces,serif}
+section{display:none}section.on{display:block}
+input,button{font:700 1.1rem Nunito,sans-serif;border-radius:99px;border:2px solid #ff8fb8;padding:12px 22px;margin:6px}
+input{background:#fff;color:#3b1140;text-align:center;width:200px}
+button{background:#ff8fb8;color:#3b1140;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.balloon,.candle{background:none;border:0;font-size:3.4rem;padding:4px;margin:0}
+.cake{font-size:7rem;line-height:1.3}
+.letter{background:#fff5f8;color:#3b1140;border-radius:12px;padding:24px;text-align:left}
+.letter p:first-child{font:600 1.5rem Fraunces,serif;margin-top:0}
+</style>
+</head>
+<body>
+<main>
+<section class="on" id="s0">
+  <h1>A surprise for CZN</h1>
+  <p>Enter the secret code to open it.</p>
+  <input id="code" type="password" inputmode="numeric" maxlength="4" aria-label="Secret code">
+  <button id="open">Open my surprise</button>
+  <p id="err" role="alert"></p>
+</section>
+<section id="s1">
+  <h1>Pop all the balloons</h1>
+  <div class="row" id="balloons"></div>
+</section>
+<section id="s2">
+  <h1>Blow out the candles</h1>
+  <p>Tap each flame.</p>
+  <div class="row" id="candles"></div>
+  <div class="cake">🎂</div>
+</section>
+<section id="s3">
+  <h1>Time to cut the cake</h1>
+  <div class="cake" id="cake">🎂</div>
+  <button id="cut">Cut the cake</button>
+</section>
+<section id="s4">
+  <div class="letter">
+    <p>Dear Safa,</p>
+    <p>Happy birthday! I hope today brings you lots of laughter, your favourite food and people who make you feel loved.</p>
+    <p>May this year be kind to you and bring you closer to everything you dream of. Keep smiling, always.</p>
+    <p>With love 💗</p>
+  </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const show=n=>document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i===n));
+function unlock(){
+  if($('code').value==='2512') show(1);
+  else $('err').textContent='That code didn’t work. Try again.';
+}
+$('open').onclick=unlock;
+$('code').onkeydown=e=>{if(e.key==='Enter')unlock()};
+function items(box,cls,icon,count,label,next){
+  let left=count;
+  for(let i=0;i<count;i++){
+    const b=document.createElement('button');
+    b.className=cls;b.textContent=icon;b.setAttribute('aria-label',label);
+    b.onclick=()=>{b.style.visibility='hidden';if(--left===0)setTimeout(()=>show(next),500)};
+    $(box).appendChild(b);
+  }
+}
+items('balloons','balloon','🎈',6,'Pop balloon',2);
+items('candles','candle','🕯️',4,'Blow out candle',3);
+$('cut').onclick=()=>{$('cut').disabled=true;$('cake').textContent='🍰🍰';setTimeout(()=>show(4),1200)};
+</script>
+</body>
+</html>
